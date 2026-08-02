@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Gala Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&display=swap');
+
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.6s;
+    padding: 40px 10px;
+    z-index: 100000;
+}
+
+header.sticky {
+    /* opacity: .5; */
+    padding: 5px 10px;
+    background: #074333;;
+}
+header .logo{
+    position: relative;
+    font-weight: 1000;
+    text-decoration: none;
+    font-size: 1.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.6s;
+    color: white;
+}
+header ul {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header ul li {
+    position: relative;
+    list-style: none;
+}
+header ul li a {
+   position: relative;
+   margin: 0 15px;
+   text-decoration: none;
+   color: white;
+   letter-spacing: 2px;
+   font-weight: 1000;
+   transition: 0.6s;
+}
+ul a {
+    position: relative;
+    transition: .5s;
+    padding: 6px 15px;
+    transform: scale(0);
+} 
+ul a:hover, ul a.active {
+    border-radius: 30px; 
+    color: maroon;
+     transition: .6s;
+    background: white;
+    transform: scale(1);
+    opacity: 1;
+    
+}
+ul a span {
+    border-radius: 30px;
+    transition: .5s;
+    position: absolute;
+    background: blue;
+}
+/* ul a:hover span, 
+ul a.active span{
+} */
+/* ul a
+.banner{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url(/img-folder/D77CC8CA-0ED9-4E1F-A03C-51BA7D86E6D6_1_201_a.jpeg);
+}   */
+header.sticky .logo, 
+header.sticky ul li a {
+    color: white;
+}
+header.sticky ul li a:hover {
+    color: maroon;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+  background-color: #6f1c05;
+}
+
+h1.head {
+  color: white;
+  text-align: center;
+  font-family: Rubik Doodle Shadow;
+  letter-spacing: 10px;
+  margin-top: 15vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+form#information {
+  background-color: #d8d5bb;
+  border: 5px solid white;
+  border-radius: 1em;
+  width: 60vw;
+  height: 250vh;
+  padding: 10px;
+  margin: 30px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 30px;
+  color: black;
+  
+}
+
+p {
+  font-size: 20px;
+  color: black;
+}
+
+img {
+  border: 2px solid white;
+}
+
+label {
+  font-size: 20px;
+  width: 50%;
+  float: center;
+  color: black;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  padding-right: 1rem;
+}
+
+input {
+  width: 50%;
+  float: right;
+  height: 1.5rem;
+}
+
+label,
+input {
+  box-sizing: border-box;
+}
+
+form > div {
+  margin: 1rem 0;
+}
+
+form > div::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+
+footer{
+    padding: 30px 13% 50px;
+    /* height: 50vh; */
+    width: 100%;
+}
+.footer{
+    background: linear-gradient(180deg, black, maroon, maroon, maroon);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, auto));
+    gap: 3.9rem;
+    background: #6f1c05;
+    position: absolute;
+    left: 0;
+    right:0;
+    margin-top: 65px;
+    /* bottom:0; */
+}
+.footer-content{
+    color: white;
+    margin-left:-3.5rem;
+    font-size: 19px;
+}
+/* .footer-content li {
+    /* margin-bottom: 16px; */
+/* } */ 
+
+div#info {
+  margin: 20px;
+  line-height: 60px;
+}
+
+
+.footer-content li a {
+    padding: 5px;
+    display: block;
+    color:  white;
+    font-size: 15px;
+    font-weight: 400;
+    transition: all .40s ease;
+}
+.footer-content li a:hover{
+    transform: translateY(-3px) translateX(-5px);
+    color: white;
+}
+.footer-content p{
+    color: white;
+    font-size: 15px;
+    line-height: 30px;
+    margin: 10px 20;
+}
+.icons a {
+    display: inline-block;
+    font-size: 19px;
+    color: white;
+    padding: 10px;
+    margin-left: -10px;
+    transition: all .40s ease;
+}
+.icons a:hover{
+    color:white;
+    transform: translateY(-5px);
+}
+.footer-btn{
+    width:200px;
+    height:30px;
+    background-color: #fff;
+    color: #000;
+    transition: all .40s ease;
+}
+.footer-btn:hover{
+    background-color: #8B0000;
+    color: white;
+    transform: translateY(-3px) translateX(-5px);
+}
+
+input {
+  font-size: 18px;
+  background: none;
+}
+
+input[type=text] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+/*   box-sizing: border-box; */
+  border: none;
+  border-bottom: 2px solid maroon;
+}
+
+input[type=text]:focus {
+  outline: none;
+}
+
+  #check {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+    margin-top: 10px;
+/*   cursor: pointer; */
+  font-size: 18px; 
+/* text-align: center;
+ */
+}
+
+    
+    label {
+      font-size: 20px;
+    }
+
+input#btn {
+background-color: white;
+  width: 150px;
+  position: relative;
+  margin-right: 370px;
+  transition: all .40s ease;
+}
+
+#btn:hover {
+  background-color: #8B0000;
+    color: white;
+    transform: translateY(-3px) translateX(-5px);
+}
+
+#check {
+  
+}
+    </style>
+</head>
+<body>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<header>
+    <a href="" class="logo">Red Panda Wildlife Foundation</a>
+     <ul>
+      <li><a href="index44.html">Home<span></span></a></li>
+      <li><a href="donationForm.html">Donate<span></span></a></li>
+      <li><a href="">Adopt<span></span></a></li>
+      <li><a href="">Get Involved<span></span></a></li>
+     </ul>
+  </header>
+
+
+<!-- <h1 class="head">Red Panda Wildlife Foundation</h1> -->
+<h1 class="head"> Gala Information and Registration<h1>
+  
+  <div class="container">
+    <form id="information">
+      <div id="info">
+      <h2>Reasons For The Event</h2>
+      <p>This is the foundations first year hosting the event, hopefuly first of many. We want to celebrate the ways in which we helped saved the red pandas over this past year. While celebrating our donors we are also trying to spread the word about this foundation and our goal.</p>
+      <br>
+      
+      <h2>How Attending Helps Our Foundation Greatly
+        <p>Attending this event will allow the organization to see the incredible support we have from our donors. Also, we want to hear feedback about ways we can better improve our out reach and the foundation in general. Any kind of feedback is welcomed because our one and only goal is saving red pandas. YOU DON'T HAVE TO BE A DONOR TO ATTEND.<p>
+        <br>
+        
+        <h2>Event Information</h2>
+        <p>Throughout the event we want to share our plans to keep growing the attention to our foundation, while doing activities like a silent auction.
+          <br>Gotham Hall Address: 1356 Broadway, New York, NY 10018
+          <br>Begins at 7:30 on March, 31 2024
+          <br>Theme: Red and Black Tie Event
+        </p>
+        <br>
+        </div>
+        
+        <h2>Registration Form</h2>
+        
+        <div class="everything">
+  <div class="row">
+    <div class="panel-body">
+      <form>
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" class="form-control" id="firstName" />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" class="form-control" id="lastName" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="text" class="form-control" id="email" />
+        </div>
+        <div class="form-group">
+          <label for="phone-nummber">Phone Number</label>
+          <input type="text" class="form-control" id="phone-number" />
+        </div>
+        <div class="form-group">
+          <label for="email">Ticket Options</label>
+          <div>
+          <label id="check" class="radio-inline"><input type="radio" name="options" id="general">General: $50</label>
+            <label id="check" class="radio-inline"><input type="radio" name="options" id="VIP">VIP: $100</label>
+          </div>
+        <input type="submit" id="btn">
+        
+         </form>
+    </div>
+  </div>
+</div>
+        
+        <br>
+        
+        <h2>Thank You So Much For Your Support!</h2>
+        <img src="https://reidparkzoo.org/wp-content/uploads/2021/03/shutterstock_1093227788-scaled.jpg" width=150px height=120px>
+
+
+
+        <footer class="footer">
+          <div class="footer-content">
+            <h3>Red Panda WildLife Foundation</h3>
+            <!-- <p> lorem ipsum nxwizlmos xdnkajm xknsmk</p> -->
+      
+            <div class="icons">
+              <a href=""><i class='bx bxl-instagram'></i></a>
+              <a href=""><i class='bx bxl-facebook-circle'></i></a>
+              <a href=""><i class='bx bxl-twitter'></i></a>
+              <a href=""><i class='bx bxl-youtube'></i></a>
+            </div>
+          </div>
+      
+          <!-- <div class="footer-content">
+            <h4>Projects</h4>
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+          </div> -->
+      
+          <div class="footer-content">
+            <h4>About Us</h4>
+            <li><a href="">Our Story</a></li>
+            <li><a href="">Blog</a></li>
+            <li><a href="">News</a></li>
+            <li><a href="">Our Impact</a></li>
+            <li><a href="">Investors</a></li>
+            <li><a href="source.html">Sources</a></li>
+          </div>
+      
+          <div class="footer-content">
+            <h4>Get Involved</h4>
+            <li><a href="">Support Us</a></li>
+            <li><a href="donationForm.html">Donate</a></li>
+            <li><a href="">Movement</a></li>
+            <li><a href="">Volunteer</a></li>
+            <li><a href="">Careers</a></li>
+          </div>
+      
+          <div class="footer-content">
+            <h4>Join Us</h4>
+            <p>Sign Up for upcoming events and collaborations!</p>
+            <button class="footer-btn">Sign Up</button>
+          </div>
+        </footer>
+
+         <script type="text/javascript">
+    window.addEventListener("scroll", function(){
+      var header = document.querySelector("header");
+      header.classList.toggle("sticky", window.scrollY > 0);
+    })
+  </script>
+</body>
+</html>

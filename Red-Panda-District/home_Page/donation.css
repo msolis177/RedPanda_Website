@@ -1,0 +1,381 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body {
+    background-color:white ;
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2 48%);
+    grid-column-gap: 20px;
+    grid-template-areas: 
+    "header header"
+    "sidebar content"
+    "sidebar content"
+    "sidebar content"
+    "sidebar content"
+    "sidebar content"
+    ;
+}
+img {
+    height: 99%;
+    width: 50vw;
+    object-fit: cover;
+}
+.grid-item-1 {
+    grid-area: header;
+   margin-bottom: 6%;
+}
+.grid-item-3 {
+    grid-area: sidebar;
+}
+.grid-item-4 {
+    grid-area: content;
+    overflow: hidden;
+}
+
+
+
+.grid-item-2 {
+    border: 2px solid maroon;
+    background-color: whitesmoke;
+     display: grid;
+     grid-template-columns: 300px 450px, 400px;
+    /* grid-template-columns: 250px 250px; */
+    grid-auto-rows: minmax(50px, auto);
+    /* border: 1px solid red;  */
+    /* row-gap: 5px; */
+/* grid-area: content;
+background-color: beige;
+margin-left: 20px; */
+}
+.title{
+    /* border:1px solid blue; */
+    grid-column: 1/ -1;
+}
+/* .grid-wrapper-1{
+  border: 1px solid hotpink;
+} */
+.grid-wrapper-2{
+    /* border: 1px solid blue; */
+}
+#text {
+    text-align: center;
+    color: black;
+}
+h2, p {
+    padding-top: 20px;
+    margin-right: 20px;
+}
+
+/* NAV BAR */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.6s;
+    padding: 40px 10px;
+    z-index: 100000;
+    /* background: #8B0000; */
+    /* background-color: #fff; */
+}
+
+header.sticky {
+    /* opacity: .5; */
+    padding: 5px 10px;
+    background: #8B0000;
+}
+header .logo{
+    position: relative;
+    font-weight: 1000;
+    text-decoration: none;
+    font-size: 1.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.6s;
+    color: black;
+}
+header ul {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header ul li {
+    position: relative;
+    list-style: none;
+}
+header ul li a {
+   position: relative;
+   margin: 0 15px;
+   text-decoration: none;
+   color: black;
+   letter-spacing: 2px;
+   font-weight: 1000;
+   transition: 0.6s;
+}
+ul a {
+    position: relative;
+    transition: .5s;
+    padding: 6px 20px;
+    transform: scale(0);
+} 
+ul a:hover, ul a.active {
+    border-radius: 30px; 
+    color: white;
+     transition: .6s;
+    background: maroon;
+    transform: scale(1);
+    opacity: 1;
+    
+}
+ul a span {
+    border-radius: 30px;
+    transition: .5s;
+    position: absolute;
+    background: blue;
+}
+/* ul a:hover span, 
+ul a.active span{
+} */
+/* ul a
+.banner{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url(/img-folder/D77CC8CA-0ED9-4E1F-A03C-51BA7D86E6D6_1_201_a.jpeg);
+}   */
+header.sticky .logo, 
+header.sticky ul li a {
+    color: white;
+}
+header.sticky ul li a:hover {
+    color: #8B0000;
+}
+
+/* FORM */
+.grid-item-2 , h2 {
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+form {
+    text-align: left;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}
+label , input {
+    margin-bottom: 20px;
+}
+input {
+    text-align: center;
+}
+
+/* DONATION FREQUENCY */
+div#toggle {
+    display: flex;
+    /* height: 10vh; */
+    justify-content: center;
+}
+.switch {
+    position: relative;
+    width: 200px;
+    height: 80px;
+}
+.switch input{
+    appearance: none;
+    width: 200px;
+    height: 50px;
+    background: white;
+    outline: none;
+}
+
+.switch input::before,
+.switch input::after{
+z-index: 2;
+position: absolute;
+/* top: 25%; */
+margin: 20px;
+margin-left: 6px;
+text-transform: translateY(-50%);
+font-weight: bolder;
+}
+
+.switch input::before {
+    content:"Onetime";
+    left: 15px;
+}
+.switch input::after {
+    content:"Monthly";
+    right: 15px;
+}
+
+.switch input:checked{
+    background:lightgray;
+}
+.switch label{
+    z-index: 1;
+    position: absolute;
+    top: 10px;
+    bottom: 15px;
+    /* border-radius: 25px; */
+}
+
+.switch input{
+    transition: 0.25s;
+}
+
+.switch input:checked::after,
+.switch input:checked::before{
+color: black;
+transition: color 0.5s;
+}
+
+.switch input:checked+label{
+    left: 5px;
+    right: 100px;
+    top: 10px;
+    background: aliceblue;
+    transition: left 0.5s, right 0.4s 0.2s;
+    outline: solid black;
+}
+.switch input:not(:checked) {
+    background: lightgray;
+    transition: background 0.4s;
+}
+.switch input:not(:checked)::before{
+color: black;
+transition: color 0.5s;;
+}
+
+.switch input:not(:checked)::after{
+    color: black;
+    transition: color 0.5s 0.2s;
+}
+.switch input:not(:checked)+label{
+    left: 100px;
+    right: 10px;
+    background: aliceblue;
+    transition: left 0.4s 0.2s, right 0.5s, background 0.35s;
+    outline: solid black;
+}
+
+/* DONATION AMOUNT */
+#blue {
+    padding-bottom: 20px;
+}
+.btn {
+   background-color: white;
+   width: 80px;
+   height: 40px;
+   cursor: pointer;
+   transition: all 0.2s ease-in-out;
+   display: inline;
+   
+}
+.btn:hover{
+    background-color: rgb(192, 170, 155);
+}
+.btn:active{
+    transform: scale(0.96);
+}
+
+.other{
+    display: inline-flex;
+}
+#lab{
+    margin-right: 20px;
+    margin-top: 10px;
+}
+.btn2{
+    width: 150px;
+    height: 40px;
+    background-color: white;
+    font-size: 1rem;
+
+}
+.btn2:hover{
+    background-color: rgb(192, 170, 155);
+}
+.btn2:active{
+    transform: scale(0.96);
+}
+
+/* FOOTER */
+
+footer{
+    padding: 30px 13% 50px;
+    /* height: 20vh; */
+    width: 74%;
+    list-style-type: none;
+}
+.footer{
+    background: linear-gradient(180deg, black, maroon, maroon, maroon);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, auto));
+    gap: 3.9rem;
+    background: #8B0000;
+    position: absolute;
+    left: 0;
+    right:0;
+    /* bottom:0; */
+}
+.footer-content{
+    color: white;
+    margin-left:-3.5rem;
+    font-size: 19px;
+}
+li a{
+    text-decoration: none;
+}
+
+.footer-content li a {
+    padding: 5px;
+    /* display: block; */
+    color:  white;
+    font-size: 15px;
+    font-weight: 400;
+    transition: all .40s ease;
+}
+.footer-content li a:hover{
+    transform: translateY(-3px) translateX(-5px);
+    color: blueviolet;
+}
+.footer-content p{
+    color: white;
+    font-size: 15px;
+    line-height: 30px;
+    margin: 10px 20;
+}
+.icons a {
+    display: inline-block;
+    font-size: 19px;
+    color: white;
+    padding: 10px;
+    margin-left: -10px;
+    transition: all .40s ease;
+}
+.icons a:hover{
+    color:white;
+    transform: translateY(-5px);
+}
+.footer-btn{
+    width:200px;
+    height:30px;
+    background-color: #fff;
+    color: #000;
+    transition: all .40s ease;
+}
+.footer-btn:hover{
+    background-color: #8B0000;
+    color: white;
+    transform: translateY(-3px) translateX(-5px);
+}
+/* @media (max-width:1690px){
+    footer{
+        p
+    } */
